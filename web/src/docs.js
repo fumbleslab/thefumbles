@@ -11,5 +11,5 @@ onState((s) => {
   $('#d-token').innerHTML = s.launched ? `<code>${s.token}</code> · <a href="${s.buyUrl}" rel="noopener" target="_blank">Pons page</a>` : 'Token opens at launch.';
   $('#d-count').textContent = s.launched && !s.holders.indexing ? num(s.holders.count) : '—';
   $('#d-block').textContent = s.holders.lastBlock ?? '—';
-  if (s.vote) $('#d-vote').innerHTML = `<code>${s.vote.address}</code> · <a href="https://repo.sourcify.dev/contracts/full_match/4663/${s.vote.address}/" rel="noopener" target="_blank">Source on Sourcify</a> · ${s.vote.token ? `${s.vote.voters} voters, ${s.vote.fumbled} fumbled` : 'token set at launch'}`;
+  if (s.vote) $('#d-vote').innerHTML = `<code>${s.vote.address}</code> · <a href="https://repo.sourcify.dev/4663/${s.vote.address}" rel="noopener" target="_blank">Source on Sourcify</a> · ${s.vote.token ? `${s.vote.voters} voters, ${s.vote.fumbled} fumbled` : 'token set at launch'}`;
 });

@@ -7,7 +7,7 @@ import { groupError, MILESTONES, pct } from './math.js';
 import { RULES, VERDICTS } from './rules.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const EXPLORER = 'https://explorer.chain.robinhood.com';
+const EXPLORER = 'https://robinhoodchain.blockscout.com';
 const ago = (ts) => { if (!ts) return '—'; const s = Math.max(0, Date.now() / 1000 - ts); return s < 60 ? `${Math.round(s)}s` : s < 3600 ? `${Math.round(s / 60)}m` : s < 86400 ? `${Math.round(s / 3600)}h` : `${Math.round(s / 86400)}d`; };
 const hhmm = (ts) => (ts ? new Date(ts * 1000).toISOString().slice(11, 16) : '—');
 const big = (n) => (n == null ? '—' : n >= 1e9 ? `${(n / 1e9).toFixed(2)}B` : n >= 1e6 ? `${(n / 1e6).toFixed(2)}M` : n >= 1e3 ? `${(n / 1e3).toFixed(1)}k` : num(n));
@@ -447,7 +447,7 @@ const VIEWS = {
       const bits = Object.entries(d.bits || {});
       $('#v-grid').innerHTML = bits.length ? bits.map(([a, b]) => `<a href="#/wallet?a=${a}" class="${b ? 'is-f' : ''}" title="${traits(a).name}: ${b ? 'fumbled' : 'steady'}">${fumbleSVG(a, { size: 48, state: b ? 'wrong' : 'ok' })}</a>`).join('') : '<p class="none span">The first holder to join sits here.</p>';
       tt.set((d.events || []).filter((r) => kind === 'all' || r.action === kind));
-      $('#v-c').innerHTML = `<div><dt>Address</dt><dd class="mono">${short(d.address)} <button type="button" class="link" data-copy="${d.address}">Copy</button></dd></div><div><dt>Token</dt><dd class="mono">${d.token ? short(d.token) : 'set at launch'}</dd></div><div><dt>Source</dt><dd><a href="https://repo.sourcify.dev/contracts/full_match/4663/${d.address}/" rel="noopener" target="_blank">Sourcify</a> · <a href="${EXPLORER}/address/${d.address}" rel="noopener" target="_blank">Explorer</a></dd></div><div><dt>Read at</dt><dd>block ${num(d.lastBlock)}</dd></div>`;
+      $('#v-c').innerHTML = `<div><dt>Address</dt><dd class="mono">${short(d.address)} <button type="button" class="link" data-copy="${d.address}">Copy</button></dd></div><div><dt>Token</dt><dd class="mono">${d.token ? short(d.token) : 'set at launch'}</dd></div><div><dt>Source</dt><dd><a href="https://repo.sourcify.dev/4663/${d.address}" rel="noopener" target="_blank">Sourcify</a> · <a href="${EXPLORER}/address/${d.address}" rel="noopener" target="_blank">Explorer</a></dd></div><div><dt>Read at</dt><dd>block ${num(d.lastBlock)}</dd></div>`;
       setAt(d.lastBlock);
       mine();
     }
@@ -541,7 +541,7 @@ const VIEWS = {
       <aside class="act"><section class="panel"><h2>Token</h2><dl class="mini" id="p-token"></dl></section>
         <section class="panel"><h2>Limits</h2><ul class="plain"><li>A verdict is a first look, not a safety guarantee or advice.</li><li>The grid is a visualisation. Nothing runs on a quantum computer.</li><li>Nothing is paid to holders.</li><li>Source: <a href="https://github.com/fumbleslab/thefumbles" rel="noopener" target="_blank">GitHub</a> (MIT).</li><li>Reading needs no wallet. Only the Group answer room asks you to sign, and only when you press its button.</li></ul><a class="btn" href="/docs/#proof">Full proof in the docs</a></section></aside></div>`;
     const eps = [['/api/state', 'Token, holder count, chain head'], ['/api/holders', 'Every holder wallet with balance and grid number'], ['/api/market', 'Price series, hourly volume, recent trades'], ['/api/activity', 'Merged feed of trades, new Fumbles and checks'], ['/api/checks', 'Stored verdicts and patrol status'], ['/api/vote', 'FumbleVote: counts, every bit and every move'], ['/api/wallet?a=0x…', 'One wallet: balance, rank, trades'], ['/api/check?ca=0x…', 'Run Fumble Check on a Pons token']];
-    const voteRow = (s) => (!s ? '…' : s.vote?.address ? `${short(s.vote.address)} <a href="https://repo.sourcify.dev/contracts/full_match/4663/${s.vote.address}/" rel="noopener" target="_blank">Sourcify</a>` : 'Not connected');
+    const voteRow = (s) => (!s ? '…' : s.vote?.address ? `${short(s.vote.address)} <a href="https://repo.sourcify.dev/4663/${s.vote.address}" rel="noopener" target="_blank">Sourcify</a>` : 'Not connected');
     every(30_000, async () => {
       const s = latest()?.[0] ?? await get('/api/state').catch(() => null);
       setK('p-1', 'Robinhood · 4663'); setK('p-2', s?.holders.lastBlock ? num(s.holders.lastBlock) : '<span class="dim">at launch</span>');
