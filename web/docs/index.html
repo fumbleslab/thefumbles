@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docs · The Fumbles</title>
+  <meta name="description" content="How The Fumbles works, the math behind the toys, how holders are counted and how to check it yourself.">
+  <link rel="canonical" href="https://thefumbles.xyz/docs/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Fumbles">
+  <meta property="og:url" content="https://thefumbles.xyz/docs/">
+  <meta property="og:title" content="Docs · The Fumbles">
+  <meta property="og:description" content="How The Fumbles works, the math behind the toys, how holders are counted and how to check it yourself.">
+  <meta property="og:image" content="https://thefumbles.xyz/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@fumbleslab">
+  <meta name="twitter:image" content="https://thefumbles.xyz/og.png">
+  <meta name="theme-color" content="#08161a">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script type="module" src="/src/docs.js"></script>
+</head>
+<body class="docs">
+  <header id="top"></header>
+  <main>
+    <nav class="toc" aria-label="On this page">
+      <a href="#what">What it is</a><a href="#check">Fumble Check</a><a href="#bot">On Telegram</a><a href="#honest">What it is not</a><a href="#vote">The vote</a><a href="#sizes">Code sizes</a><a href="#count">Counting holders</a><a href="#proof">Check it yourself</a>
+    </nav>
+    <article>
+      <h1>Docs</h1>
+
+      <h2 id="what">What it is</h2>
+      <p>The Fumbles is a meme about quantum error correction, with a few working toys. A qubit is fragile and makes mistakes. Error correction spreads one piece of information over many qubits and checks them against each other, so single mistakes can be found and fixed.</p>
+      <p>Here, each holder wallet is drawn as one Fumble. The picture and name come from the address alone, so the same wallet always gets the same character.</p>
+
+      <h2 id="check">Fumble Check</h2>
+      <p>Paste the address of any token launched on Pons. The server runs 17 rules, one per Fumble. A rule passes, flags, or abstains when it cannot read its data. With at least 9 votes cast, more passes than flags reads <b>steady</b>, otherwise <b>shaky</b>. With fewer than 9 votes it reads <b>can't tell</b>.</p>
+      <table><thead><tr><th scope="col">No.</th><th scope="col">Group</th><th scope="col">Passes when</th></tr></thead><tbody id="rule-table"></tbody></table>
+      <ul>
+        <li>Holder rules replay the token's Transfer events from its launch block. Contracts are left out of the large balances. Tokens older than about 6 days take too long to replay on demand, so those six abstain. A check that takes more than 75 seconds stops and asks you to try again.</li>
+        <li>"First seconds" means wallets that received tokens within the first 30 blocks.</li>
+        <li>Name and ticker rules search Pons. If the search returns a full page without an older match, the rule abstains.</li>
+        <li>The launch-count rule uses the last 7 days of Pons launches.</li>
+        <li>The website rules fetch the page source once, over https only. A site that draws its text with JavaScript can be flagged for not mentioning the token.</li>
+        <li>Thresholds are choices, not laws. A verdict is a first look and not a safety guarantee or advice.</li>
+        <li>The faces on the bench belong to the first 17 holder wallets. They do not change any vote.</li>
+        <li>Results are cached for 60 seconds, and each visitor can run 12 checks a minute.</li>
+      </ul>
+
+      <h2 id="bot">On Telegram</h2>
+      <p>Send a token address or a ticker such as <code>$QNTM</code> to <a href="https://t.me/fumbleslabbot" rel="noopener" target="_blank">@fumbleslabbot</a>. The bot runs the same check as this site and answers with the verdict, every rule that raised a hand, and a link to the full card. When a ticker matches more than one Pons token, it lists them and asks for the address. In groups it answers addresses and <code>/check</code>. One check per chat every 10 seconds. <code>/recent</code> lists the last checks and <code>/group</code> shows the group answer.</p>
+
+      <h2 id="honest">What it is not</h2>
+      <ul>
+        <li>It is not a quantum computer and it does not run on one.</li>
+        <li>Holding a token does not correct any errors anywhere. The grid is a visualisation.</li>
+        <li>The poke toy and noise lab use a <b>repetition code</b>, the simplest classical-style vote. Real quantum codes cannot copy a qubit and must also handle phase errors, so they measure check qubits instead of reading the data directly.</li>
+        <li>It is not affiliated with IBM, Google or Robinhood.</li>
+        <li>No yield, no revenue share and no promise about price.</li>
+      </ul>
+
+      <h2 id="vote">The vote</h2>
+      <p>With <i>n</i> voters (odd), each wrong with probability <i>p</i> independently of the others, the majority is wrong with probability:</p>
+      <pre>P = Σ  C(n,k) · p^k · (1−p)^(n−k)     for k from (n+1)/2 to n</pre>
+      <p>For 3 voters this is 3p²(1−p) + p³. Below p = 50% more voters help. Above it they hurt. When the group is even, one voter sits out so there is no tie.</p>
+      <table><thead><tr><th scope="col">Voters</th><th scope="col">p = 1%</th><th scope="col">p = 10%</th><th scope="col">p = 30%</th></tr></thead><tbody id="vote-table"></tbody></table>
+
+      <h2 id="contract">The group answer contract</h2>
+      <p><b>FumbleVote</b> puts the story on Robinhood Chain. Each wallet that holds at least 10,000 tokens may <code>join()</code> with bit 0 (steady) and <code>flip()</code> its own bit whenever it likes. The contract keeps the count and the group answer: right while fewer than half of the voters fumble.</p>
+      <ul>
+        <li>One wallet, one vote. Splitting tokens over many wallets gives more votes, so read it as a toy, not a poll.</li>
+        <li>Only wallets vote. Calls through another contract are refused, so one transaction cannot add many voters.</li>
+        <li>A wallet that sold below the minimum keeps its seat until anyone calls <code>drop(wallet)</code>.</li>
+        <li>The deployer can set the token address once. After that nobody has any power: no owner, no upgrade, no pause.</li>
+        <li>It holds no money and never moves tokens. Each move costs only gas.</li>
+        <li>Tested with Foundry (16 unit tests, fuzzed counters) and on a fork of Robinhood Chain mainnet with a real Pons token and a real holder. The tests are in the contracts folder.</li>
+      </ul>
+
+      <h2 id="sizes">Code sizes</h2>
+      <p>The milestones borrow their sizes from published codes. They are labels for holder counts, nothing more.</p>
+      <ul>
+        <li><b>17, 49, 97</b>: rotated surface code at distance 3, 5 and 7, which uses d² data qubits and d²−1 check qubits.</li>
+        <li><b>288</b>: the "gross code" [[144,12,12]], with 144 data and 144 check qubits, from IBM's research paper <a href="https://arxiv.org/abs/2308.07915" rel="noopener" target="_blank">Bravyi et al., 2023</a>.</li>
+      </ul>
+
+      <h2 id="count">Counting holders</h2>
+      <ul>
+        <li>The server replays every <code>Transfer</code> event of the token from its launch block on Robinhood Chain (chain id 4663), about every 20 seconds.</li>
+        <li>A Fumble is an address with a balance above zero.</li>
+        <li>Contracts (bonding curve, pools, lockers) and the burn address are left out. Smart-delegated wallets (EIP-7702) still count.</li>
+        <li>Grid number = order in which the wallet first received the token. Share = share of the supply held by counted wallets.</li>
+        <li>Market cap and volume come from the Pons public API.</li>
+        <li>If the chain RPC stops answering, the app says so and shows the last good read with its UTC time.</li>
+      </ul>
+
+      <h2 id="proof">Check it yourself</h2>
+      <dl class="proof">
+        <dt>Token contract</dt><dd id="d-token">Token opens at launch.</dd>
+        <dt>Network</dt><dd>Robinhood Chain, chain id 4663</dd>
+        <dt>Holder count now</dt><dd id="d-count">—</dd>
+        <dt>Last block read</dt><dd id="d-block">—</dd>
+        <dt>Live data</dt><dd><a href="/api/state">/api/state</a> · <a href="/api/holders">/api/holders</a> · <a href="/api/recent">/api/recent</a> · <a href="/api/vote">/api/vote</a> · <code>/api/check?ca=0x…</code></dd>
+        <dt>Token</dt><dd>A standard Pons launch.</dd>
+        <dt>FumbleVote</dt><dd id="d-vote">Deployed before launch; the address appears here with its source.</dd>
+        <dt>Wallet access</dt><dd>Reading needs no wallet. Only the Group answer room asks you to sign, for join, flip or drop, and only when you press the button.</dd>
+      </dl>
+    </article>
+  </main>
+  <div id="tokenbar"></div>
+</body>
+</html>

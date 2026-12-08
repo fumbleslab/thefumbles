@@ -1,0 +1,29 @@
+# secrets and local state
+.secrets/
+.env
+*.key
+.deploy-host
+.claude/
+web/server/data/
+web/server/config.json
+
+# internal notes (not part of the code)
+BRIEF-299.md
+KANDIDAT-299.md
+KONSEP-299.md
+RISET-*.md
+STATUS.md
+DESIGN.md
+riset/
+assets/
+
+# build output
+**/node_modules/
+web/dist/
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+contracts/lib/
+.DS_Store
+web/.impeccable/
+marketing/

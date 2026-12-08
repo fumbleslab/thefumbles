@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Fumbles · 17 wobbly inspectors for any Pons token</title>
+  <meta name="description" content="Paste a Pons token. 17 Fumbles each check one thing from public data and the majority decides. A meme about error correction with a tool that works.">
+  <link rel="canonical" href="https://thefumbles.xyz/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Fumbles">
+  <meta property="og:url" content="https://thefumbles.xyz/">
+  <meta property="og:title" content="The Fumbles · 17 wobbly inspectors for any Pons token">
+  <meta property="og:description" content="Paste a Pons token. 17 Fumbles each check one thing from public data and the majority decides. A meme about error correction with a tool that works.">
+  <meta property="og:image" content="https://thefumbles.xyz/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@fumbleslab">
+  <meta name="twitter:image" content="https://thefumbles.xyz/og.png">
+  <meta name="theme-color" content="#08161a">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" as="image" href="/art/hero.webp" media="(min-width: 761px)">
+  <link rel="preload" as="image" href="/art/hero-tall.webp" media="(max-width: 760px)">
+  <script type="module" src="/src/home.js"></script>
+</head>
+<body class="home">
+  <div id="loader" aria-hidden="true"><span class="hud">[please wait]</span><i><b></b></i><span class="hud" id="pct">herding Fumbles 000%</span></div>
+  <header id="top"></header>
+
+  <main>
+    <section class="hero">
+      <picture class="art"><source media="(max-width: 760px)" srcset="/art/hero-tall.webp"><img src="/art/hero.webp" alt="A wobbly tower of jelly Fumbles on a steel walkway, one of them upside down and pink" width="1376" height="768" fetchpriority="high"></picture>
+      <div class="frame" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">01 · Fumble Check · The Fumbles</p>
+        <h1><span class="line">17 wobbly inspectors</span> <span class="line"><em>for any Pons token</em></span></h1>
+        <p class="lede">One check can be wrong. Seventeen vote. Each Fumble reads one thing from public data on Robinhood Chain and the majority decides.</p>
+        <div class="cta"><a class="btn solid" href="#check">▶ Check a token</a><a class="btn" href="#mine">Find your Fumble</a></div>
+        <div class="ca">
+          <span class="ca-k">CA</span><span class="ca-v" id="ca-v">CA at launch</span><button type="button" id="ca-copy" disabled>Copy</button><a class="ca-buy" id="ca-buy" hidden rel="noopener" target="_blank">Buy on Pons</a>
+          <p class="ca-note"><i></i><span id="ca-note">Robinhood Chain · launching on Pons</span></p>
+        </div>
+      </div>
+      <p class="hud scroll-hint">︽ scroll to explore</p>
+    </section>
+
+    <section id="check" class="block">
+      <div class="head split">
+        <div>
+          <p class="eyebrow">02 · The tool</p>
+          <h2>Run the 17 checks</h2>
+          <p class="dim">Holders, launch settings, links and trading. A Fumble that cannot read its data abstains instead of guessing.</p>
+        </div>
+        <img class="crew" src="/art/crew.webp" alt="Fumbles inspecting a coin with a magnifying glass, a telescope and a clipboard" width="1264" height="848" loading="lazy">
+      </div>
+      <div id="checker"></div>
+    </section>
+
+    <section class="block loop">
+      <div class="head">
+        <p class="eyebrow">03 · How it fits together</p>
+        <h2>Hold, take a seat, check</h2>
+      </div>
+      <ol class="steps">
+        <li><span class="n">1</span><h3>Hold the token</h3><p>Your wallet appears in the grid as its own Fumble, numbered in the order it joined.</p></li>
+        <li><span class="n">2</span><h3>Take a seat</h3><p>The first 17 Fumbles in the grid become the faces on the inspection bench, with their numbers shown.</p></li>
+        <li><span class="n">3</span><h3>Share the verdict</h3><p>Every check makes a card with that bench on it. Post it under the token you were looking at.</p></li>
+      </ol>
+      <p class="hud">The seats are for show. The votes come from the 17 rules, so no holder can change a verdict.</p>
+    </section>
+
+    <section id="poke" class="block poke">
+      <div class="head">
+        <p class="eyebrow">04 · Why a majority</p>
+        <h2>Poke them. Try to make the group lie.</h2>
+        <p class="dim">All 17 were told the answer is yes. Tap one to flip it. This is how error correction works at its simplest.</p>
+      </div>
+      <div class="odds" aria-label="How the chance of a wrong group answer falls as more Fumbles vote">
+        <div class="odds-row" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <dl>
+          <div><dt class="hud">Fumbles voting</dt><dd id="o-n">17</dd></div>
+          <div><dt class="hud">Each one wrong</dt><dd>10%</dd></div>
+          <div><dt class="hud">Group wrong</dt><dd id="o-e" class="hot">0.0011%</dd></div>
+        </dl>
+        <p class="hud odds-note">Exact binomial math, majority of an odd group. Scroll to add Fumbles.</p>
+      </div>
+      <div class="poke-board">
+        <div class="poke-grid"></div>
+        <div class="poke-side">
+          <p class="hud">The group says</p>
+          <p class="verdict" aria-live="polite">Yes.</p>
+          <p class="count" aria-live="polite"></p>
+          <div class="cta"><button type="button" class="btn solid" data-noise>Add noise</button><button type="button" class="btn" data-reset>Reset</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block grow">
+      <div class="head">
+        <p class="eyebrow">05 · The grid</p>
+        <h2>Each holder adds one more checker</h2>
+        <p class="dim">The grid grows in the same sizes real error-correcting codes use.</p>
+      </div>
+      <ol class="stones"></ol>
+      <div class="wall" aria-live="polite"></div>
+      <p class="cta"><a class="btn" href="/app/#grid">Open the grid</a></p>
+    </section>
+
+    <section id="mine" class="block mine">
+      <div class="head">
+        <p class="eyebrow">06 · Yours</p>
+        <h2>Paste a wallet. Meet its Fumble.</h2>
+        <p class="dim">The same address always draws the same character. Nothing is signed or connected.</p>
+      </div>
+      <div id="lookup">
+        <form class="lookup" novalidate><label class="sr" for="addr">Wallet address</label><input id="addr" type="text" placeholder="0x…" autocomplete="off" spellcheck="false"><button class="btn solid" type="submit">Draw it</button></form>
+        <p class="msg" role="alert"></p>
+        <div class="card-out" hidden><canvas role="img"></canvas><div><p class="info"></p><button type="button" class="btn">Save PNG</button></div></div>
+      </div>
+    </section>
+
+    <section class="block evidence">
+      <div class="head">
+        <p class="eyebrow">07 · Evidence</p>
+        <h2>What works, and what does not exist</h2>
+      </div>
+      <ul class="proofs">
+        <li><h3>Fumble Check</h3><span class="ok">✓ Works now</span><p>17 rules on any Pons token. Try it above, or call <a href="/api/recent">/api/recent</a> to see the latest verdicts.</p></li>
+        <li><h3>Character cards</h3><span class="ok">✓ Works now</span><p>Drawn in your browser from the address alone.</p></li>
+        <li><h3>Noise lab</h3><span class="ok">✓ Works now</span><p>Exact binomial math, with a random trial beside it. <a href="/app/#lab">Open it</a>.</p></li>
+        <li><h3>Holder grid and leaderboard</h3><span class="wait">◐ Fills at launch</span><p>Read from Transfer events on Robinhood Chain.</p></li>
+        <li><h3>Bench seats for holders</h3><span class="wait">◐ Fills at launch</span><p>The first 17 wallets in the grid.</p></li>
+        <li><h3>Rewards, yield, revenue share</h3><span class="no">✕ Not built</span><p>Nothing is paid to holders.</p></li>
+        <li><h3>A quantum computer</h3><span class="no">✕ Not used</span><p>The Fumbles borrow the idea of error correction. Nothing here runs on quantum hardware.</p></li>
+      </ul>
+    </section>
+
+    <section class="block faq">
+      <div class="head"><p class="eyebrow">08 · Questions</p><h2>Asked and answered</h2></div>
+      <details><summary>Does a "steady" verdict mean the token is safe?</summary><p>No. It means most of 17 simple tests found nothing odd at that moment. A token can pass all of them and still go to zero.</p></details>
+      <details><summary>Do I need to connect a wallet?</summary><p>No. Everything reads without a wallet. Only the on-chain group answer in the app asks you to sign, when you choose to join or flip your bit.</p></details>
+      <details><summary>Why Fumbles?</summary><p>A qubit slips up often. Error correction gets a reliable answer out of unreliable parts. Fumbles are the unreliable parts.</p></details>
+      <details><summary>Is there a token?</summary><p>It launches on Pons on Robinhood Chain. The address will appear at the top of this page and on X. Treat any other address as fake.</p></details>
+    </section>
+
+    <footer class="block">
+      <p class="big">Be wrong together.</p>
+      <p class="hud">A meme with tools that work. Not a quantum computer. Not affiliated with IBM or Robinhood. <a href="/docs/">Read the docs</a>.</p>
+    </footer>
+  </main>
+</body>
+</html>

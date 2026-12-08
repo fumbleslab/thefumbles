@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="64" height="64" role="img" aria-label="The Fumbles">
+<defs><radialGradient id="f1" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#ffd77a"/><stop offset="1" stop-color="#f3a523"/></radialGradient></defs>
+<g transform="rotate(5 60 62)"><ellipse cx="44" cy="103" rx="11" ry="7" fill="#f3a523" stroke="#08161a" stroke-width="2.5"/><ellipse cx="76" cy="103" rx="11" ry="7" fill="#f3a523" stroke="#08161a" stroke-width="2.5"/>
+<path d="M60 16C89 16 104 37 104 62C104 90 86 102 60 102C34 102 16 90 16 62C16 37 31 16 60 16Z" fill="url(#f1)" stroke="#08161a" stroke-width="3"/>
+<ellipse cx="40" cy="36" rx="11" ry="6" fill="#fff" opacity=".35" transform="rotate(-32 40 36)"/>
+<ellipse cx="33" cy="72" rx="6" ry="4" fill="#ff5d8f" opacity=".45"/><ellipse cx="88" cy="72" rx="6" ry="4" fill="#ff5d8f" opacity=".45"/>
+<circle cx="45" cy="55" r="10" fill="#fff"/><circle cx="48" cy="56" r="4.8" fill="#08161a"/><circle cx="46.6" cy="54.4" r="1.5" fill="#fff"/><circle cx="76" cy="55" r="10" fill="#fff"/><circle cx="73" cy="56" r="4.8" fill="#08161a"/><circle cx="71.6" cy="54.4" r="1.5" fill="#fff"/><path d="M48 73q12 14 24 0z" fill="#08161a"/><path d="M56 79q5 10 10-1z" fill="#ff5d8f"/><g transform="rotate(32 100 78)"><ellipse cx="100" cy="60" rx="7" ry="10" fill="#cfdbe0" stroke="#08161a" stroke-width="2"/><path d="M100 70v24" stroke="#08161a" stroke-width="4" stroke-linecap="round"/></g></g></svg>

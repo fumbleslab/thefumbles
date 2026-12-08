@@ -1,0 +1,21 @@
+.docs main { display: grid; grid-template-columns: 190px minmax(0, 72ch); gap: clamp(24px, 6vw, 90px); max-width: 1180px; margin: 0 auto; padding: 100px var(--pad) 60px; }
+.toc { position: sticky; top: 92px; align-self: start; display: flex; flex-direction: column; gap: 4px; }
+.toc a { text-decoration: none; padding: 6px 0; font: 400 11px var(--mono); text-transform: uppercase; color: var(--dim); }
+.toc a:hover { color: var(--amber); }
+article h2 { font-size: 30px; margin: 52px 0 16px; scroll-margin-top: 84px; }
+article p, article ul, article pre, article table { margin-bottom: 16px; }
+article ul { padding-left: 20px; }
+article li { margin-bottom: 8px; }
+pre { overflow-x: auto; padding: 18px; background: var(--deep); border-radius: 14px; font: 400 12px/1.7 var(--mono); }
+code { font: 400 13px var(--mono); overflow-wrap: anywhere; }
+article table { width: 100%; border-collapse: collapse; font: 400 12px var(--mono); }
+article th, article td { text-align: left; padding: 9px 8px 9px 0; border-bottom: 1px solid var(--line); }
+.proof { display: grid; grid-template-columns: 180px 1fr; border-top: 1px solid var(--line); }
+.proof dt, .proof dd { padding: 11px 0; border-bottom: 1px solid var(--line); }
+.proof dt { color: var(--dim); }
+@media (max-width: 760px) {
+  .docs main { grid-template-columns: minmax(0, 1fr); }
+  .toc { position: static; flex-direction: row; flex-wrap: wrap; gap: 4px 16px; }
+  .proof { grid-template-columns: 1fr; }
+  .proof dt { border: 0; padding-bottom: 0; }
+}

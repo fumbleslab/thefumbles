@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Lab · The Fumbles</title>
+  <meta name="description" content="The Fumbles lab: check any Pons token with 17 Fumbles, watch the live wire, draw your Fumble, see the scoreboard, the market and the on-chain group answer.">
+  <link rel="canonical" href="https://thefumbles.xyz/app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Fumbles">
+  <meta property="og:url" content="https://thefumbles.xyz/app/">
+  <meta property="og:title" content="The Lab · The Fumbles">
+  <meta property="og:description" content="The Fumbles lab: check any Pons token with 17 Fumbles, watch the live wire, draw your Fumble, see the scoreboard, the market and the on-chain group answer.">
+  <meta property="og:image" content="https://thefumbles.xyz/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@fumbleslab">
+  <meta name="twitter:image" content="https://thefumbles.xyz/og.png">
+  <meta name="theme-color" content="#08161a">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script type="module" src="/src/app.js"></script>
+</head>
+<body class="app">
+  <a class="skip" href="#view">Skip to content</a>
+  <header id="bar">
+    <a class="brand" href="/" aria-label="The Fumbles home"><span id="brand-mark"></span><span class="brand-t">THE FUMBLES<small>LAB</small></span></a>
+    <p class="room-chip" id="room-chip"></p>
+    <button type="button" class="search" data-palette><span>Find a room, paste a token or wallet</span><kbd>⌘K</kbd></button>
+    <nav class="bar-links" aria-label="About">
+      <a href="#/proof" data-id="proof">Proof</a>
+      <a href="#/roadmap" data-id="roadmap">Roadmap</a>
+      <a href="#/settings" data-id="settings" class="gear" aria-label="Settings">⚙</a>
+    </nav>
+    <div class="bar-actions">
+      <a id="bar-x" class="icon" hidden rel="noopener" target="_blank" aria-label="The Fumbles on X">X</a>
+      <button type="button" id="connect" class="btn">Connect</button>
+      <a id="bar-buy" class="btn solid" hidden rel="noopener" target="_blank">Buy</a>
+    </div>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <nav id="dock" aria-label="Rooms"></nav>
+
+  <div id="chain" class="chain-chip">
+    <button type="button" id="chain-btn" aria-expanded="false" aria-controls="chain-pop"><span class="dot" id="live-dot"></span><span id="live-text">Connecting…</span></button>
+    <div id="chain-pop" hidden>
+      <p class="hud">Robinhood Chain</p>
+      <dl>
+        <div><dt>Chain id</dt><dd>4663</dd></div>
+        <div><dt>Block</dt><dd id="cb-block">—</dd></div>
+        <div><dt>RPC</dt><dd id="cb-rpc">…</dd></div>
+        <div><dt>Time</dt><dd id="clock">—</dd></div>
+        <div><dt>CA</dt><dd><span id="side-ca">At launch</span> <button type="button" id="side-copy" class="link" hidden>Copy</button></dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div id="palette" role="dialog" aria-modal="true" aria-label="Search" hidden>
+    <div class="pal-box">
+      <input id="pal-input" type="text" placeholder="Go to a room, or paste a 0x address" autocomplete="off" spellcheck="false" aria-label="Search">
+      <ul id="pal-list" role="listbox"></ul>
+    </div>
+  </div>
+  <div id="toasts" aria-live="polite"></div>
+</body>
+</html>
