@@ -124,7 +124,7 @@ function state() {
     patrol: { checked: patrol.count(), last: lastPatrol() },
     buyUrl: TOKEN ? `https://ponsfamily.com/launchpad/${TOKEN}` : null,
     x: cfg.x || null,
-    telegram: cfg.telegram || null,
+    telegram: TOKEN ? cfg.telegram || null : null, // TG link only after launch (BRIEF-299)
     bot: cfg.bot || null,
     github: cfg.github || null,
     launchAt: cfg.launchAt || null,

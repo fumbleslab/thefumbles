@@ -118,7 +118,7 @@ const VIEWS = {
     v.innerHTML = `${head(1, 'Stage', 'Seventeen of us sit on this bench. Each runs one test on a token and we vote. Below is what we did last, and the wire is live.')}
       <dl class="kpis">${kpi('k-f', 'Fumbles', 'chain', 'Wallets holding the token, from Transfer events on Robinhood Chain')}${kpi('k-m', 'Market cap', 'Pons', 'From the Pons public API')}${kpi('k-c', 'Checks run', 'server', 'Fumble Check verdicts stored on this server, visitors and patrol')}${kpi('k-g', 'Group answer', 'contract', 'From FumbleVote on Robinhood Chain: right while fewer than half fumble')}</dl>
       <div class="work"><div class="col">
-        <section class="panel stage-panel"><div class="stage" id="stage" aria-live="polite"><div class="seats" id="seats"></div><div class="floor"></div><p class="stage-say" id="stage-say"><span class="sk w60"></span></p></div>
+        <section class="panel stage-panel"><div class="stage" id="stage" aria-live="polite"><div class="st-seats" id="seats"></div><div class="floor"></div><p class="stage-say" id="stage-say"><span class="sk w60"></span></p></div>
           <div class="stage-foot"><span class="hud" id="stage-src"></span><a class="link" id="stage-open" href="#/check">Open the check bench</a></div></section>
         <section class="panel"><div class="panel-head"><h2>The wire</h2><a href="#/activity">Whole wire →</a></div><ol class="feed" id="h-feed">${'<li class="sk-row"><span class="sk w80"></span></li>'.repeat(6)}</ol></section>
       </div><aside class="act">
@@ -134,7 +134,7 @@ const VIEWS = {
       $('#seats').innerHTML = votes.map((vote, i) => {
         const x = 4 + (i / 16) * 92, y = 8 + Math.sin((i / 16) * Math.PI) * 26;
         const who = seatRows?.[i]?.address || `seat-${i}`;
-        return `<span class="seat ${vote}" style="left:${x}%;bottom:${y}%;--d:${(i % 5) * 0.15}s" title="${traits(who).name}: ${vote}">${fumbleSVG(who, { size: 64, state: vote === 'no' ? 'wrong' : 'ok' })}</span>`;
+        return `<span class="st-seat ${vote}" style="left:${x}%;bottom:${y}%;--d:${(i % 5) * 0.15}s" title="${traits(who).name}: ${vote}">${fumbleSVG(who, { size: 64, state: vote === 'no' ? 'wrong' : 'ok' })}</span>`;
       }).join('');
       if (c) {
         $('#stage-say').innerHTML = `<b>${c.source === 'patrol' ? 'On patrol' : c.source === 'telegram' ? 'Asked on Telegram' : 'A visitor asked'}:</b> <a href="#/check?ca=${c.address}">${esc(c.symbol)}</a>. ${c.yes} fine, ${c.no} flagged${c.abstain ? `, ${c.abstain} sat out` : ''}. We say <b class="vd ${c.verdict}">${VERDICTS[c.verdict].title.replace(/\.$/, "")}</b>.`;
