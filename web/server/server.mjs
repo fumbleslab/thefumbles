@@ -126,6 +126,7 @@ function state() {
     x: cfg.x || null,
     telegram: cfg.telegram || null,
     bot: cfg.bot || null,
+    github: cfg.github || null,
     launchAt: cfg.launchAt || null,
     holders: {
       count: list.length,

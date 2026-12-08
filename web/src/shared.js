@@ -50,10 +50,10 @@ export function chrome(page) {
   onState((s, err) => {
     bar.classList.toggle('is-error', !!err);
     if (!s) { $('#tb-text', bar).textContent = err ? '[live data offline, retrying]' : '[connecting]'; return; }
-    const key = `${s.token}|${s.x}|${s.telegram}|${s.bot}`;
+    const key = `${s.token}|${s.x}|${s.telegram}|${s.bot}|${s.github}`;
     if (key !== drawn) {
       drawn = key;
-      $('#social').innerHTML = [s.x && `<a href="${s.x}" rel="noopener" target="_blank">X</a>`, s.telegram && `<a href="${s.telegram}" rel="noopener" target="_blank">Telegram</a>`, s.bot && `<a href="${s.bot}" rel="noopener" target="_blank">Bot</a>`].filter(Boolean).join('');
+      $('#social').innerHTML = [s.x && `<a href="${s.x}" rel="noopener" target="_blank">X</a>`, s.telegram && `<a href="${s.telegram}" rel="noopener" target="_blank">Telegram</a>`, s.bot && `<a href="${s.bot}" rel="noopener" target="_blank">Bot</a>`, s.github && `<a href="${s.github}" rel="noopener" target="_blank">GitHub</a>`].filter(Boolean).join('');
       $('#tb-actions', bar).innerHTML = s.launched
         ? `<button type="button" id="copy">Copy CA</button><a class="buy-btn" href="${s.buyUrl}" rel="noopener" target="_blank">Buy on Pons</a>`
         : '';
